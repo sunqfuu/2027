@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoş Geldin 2027 | Kübra ♥ Orhan</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" nonce="cbe40540afac4692932f4d7bb69" src="//local.adguard.org?ts=1798487883391&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAzNzBlYTYyMzczNWYwOWY5MDAwNjYzYjc0MzkyMGRlMTAzNzMwMjkxMGEwOTJiZWQSCxIHELGUn5-bCxgB%26filename%3Dindex-v2.html%26opi%3D103135050&amp;app=brave.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="cbe40540afac4692932f4d7bb69" src="//local.adguard.org?ts=1798487883391&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20ATiDj1XajtDAKTFZwtsk--RKfApFxlZX4gctrsfQQQKM.k3ejI2vxGPkvkUyXJcJl0w&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js r128 (Strictly r128-compatible APIs used below) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -1749,44 +1749,207 @@
             createFirework(r.left + r.width / 2, r.top + r.height / 2, false);
         }
 
-        const WISH_KEY = 'kubra_orhan_2027_wishes';
-        const defaultWishes = [
-            "Birlikte yeni bir şehir keşfetmek ve bolca fotoğraf çekmek 📸",
-            "Evde her ay bir temalı film ve kahve gecesi yapmak 🎬",
-            "Sağlıkla, huzurla ve bol kahkahayla dolu bir yıl geçirmek ✨"
-        ];
-        function getWishes() {
-            try { return JSON.parse(localStorage.getItem(WISH_KEY)) || defaultWishes; } catch { return defaultWishes; }
+        /* ==========================================
+           SHARED WISH JAR (FIREBASE REALTIME DB)
+           ========================================== */
+        const FIREBASE_DB_URL = 'https://project-4170018350358591063-default-rtdb.europe-west1.firebasedatabase.app';
+        const CLEAN_DB_URL = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+        const WISHES_ENDPOINT = `${CLEAN_DB_URL}/wishes`;
+
+        let cachedWishesKey = '';
+        let hasInitialWishesLoaded = false;
+        let isSubmittingWish = false;
+
+        function isFirebaseConfigured() {
+            return /^https:\/\/.+(firebaseio\.com|firebasedatabase\.app)$/i.test(CLEAN_DB_URL);
         }
-        function escapeHtml(str) {
-            const d = document.createElement('div'); d.innerText = str; return d.innerHTML;
+
+        function notifyWish(message) {
+            if (typeof showToast === 'function') showToast(message);
         }
-        function renderWishes() {
+
+        function showWishMessage(text) {
             const list = document.getElementById('wish-list');
-            const wishes = getWishes();
-            list.innerHTML = wishes.length ? '' : '<p class="wish-card sm:col-span-2 lg:col-span-3 text-center text-sm text-gray-400 py-6">İlk dileği sen ekle ✨</p>';
-            wishes.forEach((wish, i) => {
-                const card = document.createElement('div');
-                card.className = 'wish-card bg-midnight/65 border border-gold/25 rounded-2xl p-5 flex items-start justify-between gap-3 hover:border-gold/55 transition-all';
-                card.innerHTML = `<p class="text-sm sm:text-base text-gray-200 font-light leading-relaxed">${escapeHtml(wish)}</p><button type="button" onclick="deleteWish(${i})" class="text-gray-400 hover:text-rosegold text-lg leading-none px-1 cursor-pointer" aria-label="Dileği sil">&times;</button>`;
-                list.appendChild(card);
-            });
+            if (!list) return;
+            list.innerHTML = '';
+            const p = document.createElement('p');
+            p.className = 'wish-card sm:col-span-2 lg:col-span-3 text-center text-sm text-gray-400 py-6';
+            p.textContent = text;
+            list.appendChild(p);
         }
-        function addWish(e) {
+
+        async function fetchWishes() {
+            const res = await fetch(`${WISHES_ENDPOINT}.json`, { cache: 'no-store' });
+            if (!res.ok) {
+                const err = new Error(`HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            const data = await res.json();
+            if (!data || typeof data !== 'object') return [];
+
+            return Object.entries(data)
+                .map(([id, item]) => ({
+                    id,
+                    text: typeof item === 'string' ? item : (item && typeof item.text === 'string' ? item.text : ''),
+                    createdAt: Number(item && item.createdAt) || 0
+                }))
+                .filter(w => w.text.trim().length > 0)
+                .sort((a, b) => b.createdAt - a.createdAt);
+        }
+
+        async function renderWishes(force = false) {
+            const list = document.getElementById('wish-list');
+            if (!list) return;
+
+            if (!isFirebaseConfigured()) {
+                showWishMessage('Paylaşımlı dilekler için FIREBASE_DB_URL adresini kontrol edin.');
+                return;
+            }
+
+            if (!hasInitialWishesLoaded && !force) {
+                showWishMessage('Dilekler yükleniyor...');
+            }
+
+            try {
+                const wishes = await fetchWishes();
+                const nextKey = JSON.stringify(wishes);
+                if (!force && hasInitialWishesLoaded && nextKey === cachedWishesKey) return;
+                hasInitialWishesLoaded = true;
+                cachedWishesKey = nextKey;
+
+                if (wishes.length === 0) {
+                    showWishMessage('İlk dileği sen ekle ✨');
+                    return;
+                }
+
+                list.innerHTML = '';
+                wishes.forEach((wish) => {
+                    const card = document.createElement('div');
+                    card.className = 'wish-card bg-midnight/65 border border-gold/25 rounded-2xl p-5 flex items-start justify-between gap-3 hover:border-gold/55 transition-all';
+
+                    const p = document.createElement('p');
+                    p.className = 'text-sm sm:text-base text-gray-200 font-light leading-relaxed break-words min-w-0';
+                    p.textContent = wish.text;
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'text-gray-400 hover:text-rosegold text-lg leading-none px-1 cursor-pointer shrink-0';
+                    delBtn.setAttribute('aria-label', 'Dileği sil');
+                    delBtn.title = 'Sil';
+                    delBtn.textContent = '×';
+                    delBtn.addEventListener('click', () => deleteWish(wish.id));
+
+                    card.appendChild(p);
+                    card.appendChild(delBtn);
+                    list.appendChild(card);
+                });
+            } catch (err) {
+                console.error('Dilekler yüklenemedi:', err);
+                if (!hasInitialWishesLoaded) {
+                    if (err && (err.status === 401 || err.status === 403)) {
+                        showWishMessage('Dilekler okunamadı. Firebase Rules okuma iznini kontrol et.');
+                    } else {
+                        showWishMessage('Dilekler şu an yüklenemedi. Biraz sonra tekrar dene.');
+                    }
+                }
+            }
+        }
+
+        async function addWish(e) {
             e.preventDefault();
+            if (isSubmittingWish) return;
+
             const input = document.getElementById('wish-input');
-            const text = input.value.trim();
+            const submitBtn = document.querySelector('#wish-form button[type="submit"]');
+            const text = input ? input.value.trim() : '';
             if (!text) return;
-            const wishes = getWishes(); wishes.unshift(text);
-            try { localStorage.setItem(WISH_KEY, JSON.stringify(wishes)); } catch {}
-            input.value = ''; document.getElementById('wish-count').innerText = '0 / 140';
-            renderWishes(); launchFireworksBurst(true); showToast('Dileğin kavanoza eklendi ✨');
+
+            if (text.length > 140) {
+                notifyWish('Dilek en fazla 140 karakter olabilir.');
+                return;
+            }
+
+            if (!isFirebaseConfigured()) {
+                notifyWish('Önce FIREBASE_DB_URL adresini kontrol etmelisin.');
+                return;
+            }
+
+            isSubmittingWish = true;
+            const prevBtnText = submitBtn ? submitBtn.textContent : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70');
+                submitBtn.textContent = 'Ekleniyor...';
+            }
+
+            try {
+                const res = await fetch(`${WISHES_ENDPOINT}.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, createdAt: Date.now() })
+                });
+                if (!res.ok) {
+                    const err = new Error(`HTTP ${res.status}`);
+                    err.status = res.status;
+                    throw err;
+                }
+
+                input.value = '';
+                const wc = document.getElementById('wish-count');
+                if (wc) wc.innerText = '0 / 140';
+                await renderWishes(true);
+                if (typeof launchFireworksBurst === 'function') launchFireworksBurst(true);
+                notifyWish('Dileğin kavanoza eklendi ✨');
+            } catch (err) {
+                console.error('Dilek eklenemedi:', err);
+                if (err && (err.status === 401 || err.status === 403)) {
+                    notifyWish('Yazma izni kapalı; Firebase Rules ayarını kontrol et.');
+                } else {
+                    notifyWish('Dilek eklenemedi, bağlantıyı kontrol et.');
+                }
+            } finally {
+                isSubmittingWish = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70');
+                    submitBtn.textContent = prevBtnText;
+                }
+            }
         }
-        function deleteWish(i) {
-            const wishes = getWishes(); wishes.splice(i, 1);
-            try { localStorage.setItem(WISH_KEY, JSON.stringify(wishes)); } catch {}
-            renderWishes(); showToast('Dilek silindi');
+
+        async function deleteWish(id) {
+            if (!isFirebaseConfigured() || !id) return;
+            try {
+                const res = await fetch(`${WISHES_ENDPOINT}/${encodeURIComponent(id)}.json`, {
+                    method: 'DELETE'
+                });
+                if (!res.ok) {
+                    const err = new Error(`HTTP ${res.status}`);
+                    err.status = res.status;
+                    throw err;
+                }
+
+                await renderWishes(true);
+                notifyWish('Dilek silindi');
+            } catch (err) {
+                console.error('Dilek silinemedi:', err);
+                if (err && (err.status === 401 || err.status === 403)) {
+                    notifyWish('Silme izni kapalı; dilekleri Firebase panelinden silebilirsin.');
+                } else {
+                    notifyWish('Dilek silinemedi.');
+                }
+            }
         }
+
+        // Diğer cihazlardan eklenen dilekleri açık sekmede 20 sn'de bir yenile
+        setInterval(() => {
+            if (!document.hidden && isFirebaseConfigured()) renderWishes();
+        }, 20000);
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isFirebaseConfigured()) renderWishes();
+        });
 
         const PLAN_KEY = 'kubra_orhan_2027_plan';
         const defaultPlan = [
