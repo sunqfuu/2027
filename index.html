@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoş Geldin 2027 | Kübra ♥ Orhan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for 3D Winter Wonderland Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#07090f',
+                        deepnavy: '#0f1422',
+                        champagne: '#f3e5ab',
+                        gold: '#d4af37',
+                        rosegold: '#e8b4bc',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #07090f;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-eyebrow {
+            box-shadow: 0 0 30px rgba(224, 191, 184, 0.08);
+        }
+
+        .hero-title {
+            text-wrap: balance;
+            animation: titleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .hero-copy {
+            animation: copyReveal 1.2s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .countdown-card,
+        .hero-actions {
+            animation: copyReveal 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes titleReveal {
+            from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes copyReveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: 1.25rem;
+            width: 28px;
+            height: 44px;
+            transform: translateX(-50%);
+            border: 1px solid rgba(243, 229, 171, 0.35);
+            border-radius: 999px;
+        }
+
+        .scroll-cue::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #f3e5ab;
+            transform: translateX(-50%);
+            animation: scrollCue 1.8s ease-in-out infinite;
+        }
+
+        @keyframes scrollCue {
+            0% { opacity: 0; transform: translate(-50%, 0); }
+            35% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, 18px); }
+        }
+
+        #section-nav a {
+            position: relative;
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(243, 229, 171, 0.28);
+            transition: all 0.25s ease;
+        }
+
+        #section-nav a.active {
+            height: 26px;
+            background: #d4af37;
+        }
+
+        #toast {
+            opacity: 0;
+            transform: translate(-50%, 18px);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .wish-card {
+            animation: wishIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes wishIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 639px) {
+            .scroll-cue {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 20, 34, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(243, 229, 171, 0.12);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(232, 180, 188, 0.55);
+            box-shadow: 0 16px 45px 0 rgba(212, 175, 55, 0.16), 0 0 25px rgba(232, 180, 188, 0.12);
+        }
+
+        /* Cinematic Opening Curtain */
+        #intro-curtain {
+            background: radial-gradient(circle at 50% 45%, rgba(28, 22, 38, 0.96) 0%, rgba(7, 9, 15, 0.99) 70%);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s ease;
+        }
+
+        #intro-curtain.hidden-curtain {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .wax-seal-btn {
+            background: radial-gradient(circle at 32% 32%, #f3e5ab 0%, #e8b4bc 40%, #b8860b 100%);
+            box-shadow: 0 0 40px rgba(232, 180, 188, 0.45), 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+        }
+
+        .wax-seal-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 60px rgba(243, 229, 171, 0.65), 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 2px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        /* 3D Flip / Reveal Love Cards */
+        .love-card {
+            perspective: 1200px;
+            min-height: 185px;
+            cursor: pointer;
+        }
+
+        .love-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .love-card.flipped .love-card-inner,
+        .love-card:hover .love-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .love-card-front,
+        .love-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+
+        .love-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #e8b4bc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Envelope Animation */
+        .letter-content {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: top;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-midnight relative min-h-screen">
+
+    <!-- Cinematic Opening Curtain Overlay -->
+    <div id="intro-curtain" class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center space-y-8">
+        <div class="space-y-3 max-w-lg">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-rosegold/90 animate-pulse-slow">31 Aralık 2026 • Sana Özel</p>
+            <h2 class="font-serif italic text-3xl sm:text-5xl text-gold-gradient leading-tight">
+                Sana Küçük Bir Sürprizim Var, Kübra...
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 font-light">
+                Müziği açıp kalbe dokunduğunda yeni yılımız başlayacak.
+            </p>
+        </div>
+
+        <button type="button" onclick="enterExperience()"
+            class="wax-seal-btn rounded-full px-8 py-4 sm:px-10 sm:py-5 text-midnight font-semibold text-sm sm:text-base flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-champagne/70">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-midnight animate-pulse" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="tracking-wide">Kalbi Aç &amp; Başla</span>
+        </button>
+
+        <button type="button" onclick="enterExperience(false)"
+            class="text-xs text-gray-400 hover:text-champagne tracking-widest uppercase transition-colors">
+            Sessiz devam et
+        </button>
+    </div>
+
+    <!-- Background Bokeh & Stars Canvas (fallback & depth layer) -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- Three.js 3D Winter Wonderland Canvas -->
+    <canvas id="three-canvas"></canvas>
+    <!-- Fireworks & Confetti Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="music-toggle" onclick="toggleMusic()" aria-label="Müziği Aç" aria-pressed="false"
+        class="fixed bottom-6 right-6 z-40 glass-card rounded-full p-3.5 sm:px-5 sm:py-3 flex items-center gap-2.5 text-champagne hover:border-gold transition-all duration-300 shadow-lg hover:scale-105 group">
+        <span id="music-icon" class="w-5 h-5 flex items-center justify-center">
+            <!-- Music Note Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+        </span>
+        <span id="music-text" class="hidden sm:inline text-sm font-medium tracking-wide">Müziği Aç</span>
+    </button>
+
+    <!-- Fixed Left Section Navigation Dots -->
+    <nav id="section-nav" aria-label="Sayfa bölümleri"
+        class="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-4 rounded-full glass-card px-3 py-4">
+        <a href="#nedenler" aria-label="Seni sevmemin nedenleri"></a>
+        <a href="#mesaj" aria-label="Özel mesaj"></a>
+        <a href="#anilar" aria-label="Anılar"></a>
+        <a href="#dilekler" aria-label="Dilekler"></a>
+        <a href="#plan" aria-label="Gece planı"></a>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 z-[60] glass-card rounded-full px-5 py-3 text-sm text-champagne shadow-xl"></div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24 sm:space-y-32">
+
+        <!-- 1. HERO / WELCOME SECTION -->
+        <section class="relative min-h-[85vh] flex flex-col items-center justify-center text-center space-y-8 pt-8">
+            <div class="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-rosegold text-xs sm:text-sm tracking-widest uppercase border-rosegold/30 animate-pulse-slow">
+                <span>✨</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span>Kübra</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 animate-pulse" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="heartGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3e5ab" />
+                                <stop offset="50%" stop-color="#e0bfb8" />
+                                <stop offset="100%" stop-color="#d4af37" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#heartGrad1)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>Orhan — 2027</span>
+                </span>
+                <span>✨</span>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="hero-title font-serif text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-gold-gradient drop-shadow-lg">
+                    Hoş Geldin 2027
+                </h1>
+                <p class="hero-copy max-w-xl mx-auto text-gray-300 text-base sm:text-lg font-light leading-relaxed">
+                    Dışarıda soğuk bir kış gecesi, içeride en sıcak kahkahalar ve en güzel eşlikçim. Yeni bir yıla, yine seninle...
+                </p>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="countdown-card grid grid-cols-4 gap-3 sm:gap-6 w-full max-w-2xl mt-8" aria-label="2027 yılına kalan süre">
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center">
+                    <span id="cd-days" class="font-serif text-3xl sm:text-5xl font-bold text-champagne">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 sm:mt-2">Gün</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center">
+                    <span id="cd-hours" class="font-serif text-3xl sm:text-5xl font-bold text-champagne">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 sm:mt-2">Saat</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center">
+                    <span id="cd-minutes" class="font-serif text-3xl sm:text-5xl font-bold text-champagne">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 sm:mt-2">Dakika</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center">
+                    <span id="cd-seconds" class="font-serif text-3xl sm:text-5xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 sm:mt-2">Saniye</span>
+                </div>
+            </div>
+
+            <div class="hero-actions pt-4">
+                <button onclick="launchFireworksBurst()"
+                    class="px-8 py-3.5 rounded-full bg-gradient-to-r from-gold/80 via-champagne to-rosegold/80 text-midnight font-semibold text-sm sm:text-base shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                    <span>🎆</span>
+                    <span>Havai Fişekleri Patlat</span>
+                </button>
+            </div>
+            <a href="#nedenler" class="scroll-cue" aria-label="Seni sevmemin nedenlerine kaydır"></a>
+        </section>
+
+        <!-- 1B. "SENİ SEVMEMİN NEDENLERİ" (INTERACTIVE FLIP CARDS) -->
+        <section id="nedenler" class="scroll-mt-20">
+            <div class="text-center mb-12 space-y-2">
+                <p class="text-xs uppercase tracking-[0.3em] text-rosegold">Küçük Bir Liste</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-champagne">Seni Sevmemin Nedenleri</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Üzerine gel ya da dokun, her kartta bir parça aşk var...</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Gülüşün kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">✨</span>
+                            <h3 class="font-serif text-2xl text-champagne">Gülüşün</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “En yorgun günümde bile bir tebessümünle bütün dünyamı aydınlatıyorsun.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Sesin kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">🎶</span>
+                            <h3 class="font-serif text-2xl text-champagne">Sesin</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “İsmimi söylediğinde ya da gününü anlattığında, en sevdiğim melodiye dönüşüyor.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Huzurun kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">🕯️</span>
+                            <h3 class="font-serif text-2xl text-champagne">Huzurun</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “Yanındayken ne acelem kalıyor ne de kaygım; ev dediğim yer sensin.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Kahkahalarımız kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">💫</span>
+                            <h3 class="font-serif text-2xl text-champagne">Kahkahalarımız</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “Sadece ikimizin anladığı o şakalarla geçen her an ömre bedel.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Destek Olman kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">🤍</span>
+                            <h3 class="font-serif text-2xl text-champagne">Destek Olman</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “İyi günde en güzel neşem, zor günde en sağlam sığınağım oluşun.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="love-card" role="button" tabindex="0" aria-label="Varlığın kartını çevir" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+                    <div class="love-card-inner">
+                        <div class="love-card-front glass-card flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <span class="text-3xl">🌹</span>
+                            <h3 class="font-serif text-2xl text-champagne">Varlığın</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-rosegold/80">Dokun &amp; Gör</span>
+                        </div>
+                        <div class="love-card-back glass-card border-rosegold/50 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="font-serif italic text-base sm:text-lg text-gray-100 leading-relaxed">
+                                “Çünkü hayatıma girdiğin günden beri her şey daha anlamlı, daha sıcak, daha biz.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. "BU GECEKİ AŞK MEKTUBUM" (LOVE NOTE / ENVELOPE) -->
+        <section id="mesaj" class="scroll-mt-20">
+            <div class="text-center mb-10 space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl text-champagne">Bu Geceki Aşk Mektubum</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Zarfı açmak için üzerine dokun, Kübra...</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <!-- Sealed Envelope Button -->
+                <button id="envelope-wrapper" type="button" onclick="openEnvelope()" aria-expanded="false"
+                    class="w-full glass-card glass-card-hover rounded-3xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-500 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold/10 to-rosegold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 flex flex-col items-center space-y-4">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-rosegold/30 to-gold/30 border border-gold/40 flex items-center justify-center text-4xl shadow-inner group-hover:scale-110 transition-transform duration-300">
+                            💌
+                        </div>
+                        <h3 class="font-serif text-2xl text-champagne">Sana Özel Bir Not Var</h3>
+                        <p class="text-sm text-rosegold tracking-wider uppercase">Açmak için tıkla</p>
+                    </div>
+                </button>
+
+                <!-- Opened Letter Card (Hidden initially) -->
+                <div id="letter-card" class="hidden glass-card rounded-3xl p-8 sm:p-12 relative border-gold/40 shadow-[0_0_40px_rgba(212,175,55,0.12)]">
+                    <button type="button" onclick="closeEnvelope()" class="absolute top-6 right-6 text-gray-400 hover:text-champagne transition-colors" aria-label="Zarfı kapat" title="Zarfı Kapat">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <div class="space-y-6 text-gray-200 leading-relaxed font-light text-base sm:text-lg">
+                        <p class="font-serif text-2xl sm:text-3xl text-gold-gradient">Canım Kübra,</p>
+                        <p>
+                            2026'yı geride bırakırken, bu yılın bana getirdiği en güzel şeyin hâlâ senin gülüşün, sesin ve yanımda oluşun olduğunu bir kez daha fark ediyorum.
+                        </p>
+                        <p>
+                            Büyük kalabalıklara, gürültülü mekanlara hiç ihtiyacımız yok. Bu gece evde, mum ışığında, sıcacık bir kahve eşliğinde yeni yıla seninle girmek benim için dünyanın en güzel kutlaması.
+                        </p>
+                        <p>
+                            2027 bize daha çok kahkaha, daha çok ortak macera, daha fazla huzur ve birlikte biriktireceğimiz yüzlerce yeni anı getirsin. İyi ki varsın, iyi ki benimsin.
+                        </p>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="font-serif italic text-rosegold text-xl">— Orhan</span>
+                            <span class="text-xs text-gray-400">31 Aralık 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. "2026'DAN EN GÜZEL ANILARIMIZ" -->
+        <section id="anilar" class="scroll-mt-20">
+            <div class="text-center mb-12 space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl text-champagne">2026'dan En Güzel Anılarımız</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Geriye dönüp baktığımızda yüzümüzü gülümsetenler...</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Memory Card 1 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-2xl">
+                        ☕
+                    </div>
+                    <h3 class="font-serif text-xl text-champagne">Kahve Buluşmaları</h3>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed">
+                        Saatlerin nasıl geçtiğini anlamadığımız, her yudumda daha da koyulaşan o uzun sohbetlerimiz.
+                    </p>
+                </div>
+
+                <!-- Memory Card 2 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-rosegold/15 border border-rosegold/30 flex items-center justify-center text-2xl">
+                        🎮
+                    </div>
+                    <h3 class="font-serif text-xl text-champagne">Oyun Geceleri</h3>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed">
+                        Birlikte oynadığımız oyunlar, tatlı rekabetler ve kazansak da kaybetsek de hep en çok eğlendiğimiz anlar.
+                    </p>
+                </div>
+
+                <!-- Memory Card 3 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-2xl">
+                        😂
+                    </div>
+                    <h3 class="font-serif text-xl text-champagne">En Çok Güldüklerimiz</h3>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed">
+                        Sadece ikimizin anladığı şakalar, göz göze gelip kahkahalara boğulduğumuz o spontane dakikalar.
+                    </p>
+                </div>
+
+                <!-- Memory Card 4 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-rosegold/15 border border-rosegold/30 flex items-center justify-center text-2xl">
+                        ✨
+                    </div>
+                    <h3 class="font-serif text-xl text-champagne">2027 Hayallerimiz</h3>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed">
+                        Yeni yılda keşfedeceğimiz yeni yerler, deneyeceğimiz tarifler ve el ele gerçekleştireceğimiz tüm dilekler.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. "2027 DİLEK KAVANOZU" (INTERACTIVE WISH JAR) -->
+        <section id="dilekler" class="scroll-mt-20">
+            <div class="text-center mb-10 space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl text-champagne">2027 Dilek Kavanozu</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Yeni yıldan bir dileğini veya planını yaz, kavanozumuza ekleyelim.</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <!-- Wish Input Form -->
+                <form id="wish-form" onsubmit="addWish(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="wish-input" maxlength="140" required aria-describedby="wish-count"
+                        placeholder="2027 için bir dileğini yaz (ör: Birlikte yeni bir şehir görmek)..."
+                        class="flex-1 bg-midnight/70 border border-gold/30 rounded-full px-5 py-3.5 text-sm sm:text-base text-gray-100 placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                    <button type="submit"
+                        class="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold/80 to-rosegold/80 text-midnight font-semibold text-sm sm:text-base hover:brightness-110 transition-all shadow-md whitespace-nowrap">
+                        Dilek Ekle ✨
+                    </button>
+                </form>
+                <div class="flex justify-end -mt-6">
+                    <span id="wish-count" class="text-xs text-gray-500" aria-live="polite">0 / 140</span>
+                </div>
+
+                <!-- Floating Wish Notes Grid -->
+                <div id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                    <!-- Wishes injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. "GECE PLANIMIZ" (COZY HOME PARTY CHECKLIST) -->
+        <section id="plan" class="scroll-mt-20">
+            <div class="text-center mb-10 space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl text-champagne">Gece Planımız</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Evde sıcacık ve keyifli bir yılbaşı gecesi için küçük listemiz.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <span>Hazırlık ilerlemesi</span>
+                        <span id="plan-progress-text">0 / 5</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <div id="plan-progress" class="h-full rounded-full bg-gradient-to-r from-gold to-rosegold transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="checklist-container" class="space-y-3">
+                    <!-- Checklist items injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-10 border-t border-white/10 space-y-2">
+            <p class="font-serif text-xl text-champagne inline-flex items-center justify-center gap-2">
+                <span>Kübra</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 animate-pulse" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="heartGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3e5ab" />
+                            <stop offset="50%" stop-color="#e0bfb8" />
+                            <stop offset="100%" stop-color="#d4af37" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#heartGrad2)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Orhan</span>
+            </p>
+            <p class="text-xs text-gray-400 tracking-widest uppercase">Sonsuz sevgiyle hazırlandı • 2027</p>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ==========================================
+           1. BACKGROUND CANVAS (BOKEH & STARS)
+           ========================================== */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgParticles = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        class BokehParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = Math.random() * bgCanvas.height;
+                this.radius = Math.random() * 2.5 + 0.5;
+                this.isBokeh = Math.random() > 0.85;
+                if (this.isBokeh) {
+                    this.radius = Math.random() * 18 + 6;
+                }
+                this.speedY = Math.random() * 0.35 + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.alpha = this.isBokeh ? Math.random() * 0.08 + 0.02 : Math.random() * 0.6 + 0.2;
+                const colors = ['243, 229, 171', '212, 175, 55', '224, 191, 184', '255, 255, 255'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y > bgCanvas.height + this.radius) {
+                    this.y = -this.radius;
+                    this.x = Math.random() * bgCanvas.width;
+                }
+            }
+            draw() {
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                bgCtx.fill();
+            }
+        }
+
+        function initBackground() {
+            bgParticles = [];
+            const count = window.innerWidth < 640 ? 45 : 85;
+            for (let i = 0; i < count; i++) {
+                bgParticles.push(new BokehParticle());
+            }
+        }
+
+        function animateBackground() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            bgParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBackground);
+        }
+
+        /* ==========================================
+           1B. THREE.JS 3D WINTER WONDERLAND SCENE
+           ========================================== */
+        function initThreeScene() {
+            try {
+                const canvas = document.getElementById('three-canvas');
+                if (!canvas || typeof THREE === 'undefined') return;
+
+                const scene = new THREE.Scene();
+                scene.fog = new THREE.FogExp2(0x0b0f19, 0.035);
+
+                const camera = new THREE.PerspectiveCamera(
+                    50,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    100
+                );
+                camera.position.set(0, 2.2, 11.5);
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    antialias: true,
+                    alpha: true
+                });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.15;
+
+                // Ambient & Warm Holiday Lights
+                const ambientLight = new THREE.AmbientLight(0x1f2a44, 1.3);
+                scene.add(ambientLight);
+
+                const goldLight = new THREE.PointLight(0xf3e5ab, 2.4, 28);
+                goldLight.position.set(0, 6, 5);
+                scene.add(goldLight);
+
+                const roseLight = new THREE.PointLight(0xe0bfb8, 1.6, 22);
+                roseLight.position.set(-7, 3, 4);
+                scene.add(roseLight);
+
+                const warmRightLight = new THREE.PointLight(0xd4af37, 1.6, 22);
+                warmRightLight.position.set(7, 3, 4);
+                scene.add(warmRightLight);
+
+                const twinkleLights = [];
+                const trees = [];
+
+                // Helper: Create a stylized glowing 3D New Year Tree
+                function createNewYearTree(x, y, z, scale) {
+                    const treeGroup = new THREE.Group();
+                    treeGroup.position.set(x, y, z);
+                    treeGroup.scale.setScalar(scale);
+
+                    // Trunk
+                    const trunkGeo = new THREE.CylinderGeometry(0.28, 0.42, 1.2, 8);
+                    const trunkMat = new THREE.MeshStandardMaterial({
+                        color: 0x3b2618,
+                        roughness: 0.9,
+                        metalness: 0.1
+                    });
+                    const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+                    trunk.position.y = 0.6;
+                    treeGroup.add(trunk);
+
+                    // Layered Emerald Pine Cones
+                    const pineColors = [0x0f2f24, 0x133d2e, 0x184b38, 0x1e5a43, 0x24694f];
+                    const tiers = 5;
+                    for (let i = 0; i < tiers; i++) {
+                        const radius = 2.1 - i * 0.36;
+                        const height = 1.9 - i * 0.18;
+                        const coneGeo = new THREE.ConeGeometry(radius, height, 10);
+                        const coneMat = new THREE.MeshStandardMaterial({
+                            color: pineColors[i % pineColors.length],
+                            roughness: 0.65,
+                            metalness: 0.18,
+                            flatShading: true
+                        });
+                        const cone = new THREE.Mesh(coneGeo, coneMat);
+                        cone.position.y = 1.6 + i * 1.02;
+                        cone.rotation.y = i * 0.4;
+                        treeGroup.add(cone);
+
+                        // Subtle gold rim halo around each tier
+                        const rimGeo = new THREE.TorusGeometry(radius * 0.92, 0.02, 6, 32);
+                        const rimMat = new THREE.MeshBasicMaterial({
+                            color: 0xd4af37,
+                            transparent: true,
+                            opacity: 0.25
+                        });
+                        const rim = new THREE.Mesh(rimGeo, rimMat);
+                        rim.rotation.x = Math.PI / 2;
+                        rim.position.y = 1.6 + i * 1.02 - height * 0.46;
+                        treeGroup.add(rim);
+                    }
+
+                    // Glowing Spiral Garland Lights
+                    const garlandPalette = [0xf3e5ab, 0xd4af37, 0xe0bfb8, 0xffd166, 0xffffff, 0xff6b6b];
+                    const bulbCount = 52;
+                    const bulbGeo = new THREE.SphereGeometry(0.068, 8, 8);
+                    for (let i = 0; i < bulbCount; i++) {
+                        const t = i / (bulbCount - 1);
+                        const angle = t * Math.PI * 10;
+                        const yPos = 0.95 + t * 5.05;
+                        const radius = (1 - t) * 1.98 + 0.12;
+                        const color = garlandPalette[i % garlandPalette.length];
+
+                        const bulbMat = new THREE.MeshBasicMaterial({
+                            color: color,
+                            transparent: true,
+                            opacity: 0.9
+                        });
+                        const bulb = new THREE.Mesh(bulbGeo, bulbMat);
+                        bulb.position.set(
+                            Math.cos(angle) * radius,
+                            yPos,
+                            Math.sin(angle) * radius
+                        );
+                        treeGroup.add(bulb);
+
+                        twinkleLights.push({
+                            mat: bulbMat,
+                            baseScale: 0.8 + Math.random() * 0.5,
+                            mesh: bulb,
+                            speed: 1.5 + Math.random() * 2.5,
+                            phase: Math.random() * Math.PI * 2
+                        });
+                    }
+
+                    // Radiant 3D Star Topper
+                    const starGroup = new THREE.Group();
+                    starGroup.position.y = 6.55;
+
+                    const starMat = new THREE.MeshBasicMaterial({ color: 0xf3e5ab });
+                    const coreGeo = new THREE.OctahedronGeometry(0.32, 0);
+                    const core = new THREE.Mesh(coreGeo, starMat);
+                    starGroup.add(core);
+
+                    const rayGeo = new THREE.OctahedronGeometry(0.18, 0);
+                    const ray1 = new THREE.Mesh(rayGeo, starMat);
+                    ray1.scale.set(0.55, 2.2, 0.55);
+                    starGroup.add(ray1);
+
+                    const ray2 = new THREE.Mesh(rayGeo, starMat);
+                    ray2.scale.set(2.2, 0.55, 0.55);
+                    starGroup.add(ray2);
+
+                    const haloGeo = new THREE.SphereGeometry(0.65, 16, 16);
+                    const haloMat = new THREE.MeshBasicMaterial({
+                        color: 0xd4af37,
+                        transparent: true,
+                        opacity: 0.16,
+                        depthWrite: false
+                    });
+                    const halo = new THREE.Mesh(haloGeo, haloMat);
+                    starGroup.add(halo);
+
+                    treeGroup.add(starGroup);
+                    scene.add(treeGroup);
+
+                    trees.push({
+                        group: treeGroup,
+                        star: starGroup,
+                        halo: haloMat,
+                        baseY: y,
+                        speed: 0.18 + Math.random() * 0.1,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // Flanking centerpiece trees so they frame the UI beautifully
+                createNewYearTree(-5.2, -3.2, -2.5, 1.05);
+                createNewYearTree(5.3, -3.2, -2.8, 1.02);
+                createNewYearTree(-8.4, -3.2, -7.2, 0.78);
+                createNewYearTree(8.2, -3.2, -7.5, 0.82);
+
+                // Subtle Snowy Ground Horizon
+                const groundGeo = new THREE.CircleGeometry(28, 48);
+                const groundMat = new THREE.MeshStandardMaterial({
+                    color: 0x101728,
+                    roughness: 0.9,
+                    metalness: 0.08,
+                    transparent: true,
+                    opacity: 0.65
+                });
+                const ground = new THREE.Mesh(groundGeo, groundMat);
+                ground.rotation.x = -Math.PI / 2;
+                ground.position.y = -3.22;
+                scene.add(ground);
+
+                // 3D Falling Snow Particles
+                const snowCount = window.innerWidth < 640 ? 420 : 850;
+                const snowPositions = new Float32Array(snowCount * 3);
+                const snowSpeeds = [];
+                const snowSway = [];
+
+                for (let i = 0; i < snowCount; i++) {
+                    snowPositions[i * 3] = (Math.random() - 0.5) * 30;
+                    snowPositions[i * 3 + 1] = Math.random() * 20 - 5;
+                    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 2;
+                    snowSpeeds.push(0.012 + Math.random() * 0.025);
+                    snowSway.push(Math.random() * Math.PI * 2);
+                }
+
+                const snowGeo = new THREE.BufferGeometry();
+                snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+                const snowMat = new THREE.PointsMaterial({
+                    color: 0xffffff,
+                    size: 0.085,
+                    transparent: true,
+                    opacity: 0.72,
+                    depthWrite: false
+                });
+                const snowPoints = new THREE.Points(snowGeo, snowMat);
+                scene.add(snowPoints);
+
+                // Distant Night Sky Twinkling Stars
+                const starCount = 260;
+                const starPositions = new Float32Array(starCount * 3);
+                for (let i = 0; i < starCount; i++) {
+                    starPositions[i * 3] = (Math.random() - 0.5) * 48;
+                    starPositions[i * 3 + 1] = Math.random() * 20 + 2;
+                    starPositions[i * 3 + 2] = -14 - Math.random() * 18;
+                }
+                const starsGeo = new THREE.BufferGeometry();
+                starsGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+                const starsMat = new THREE.PointsMaterial({
+                    color: 0xf3e5ab,
+                    size: 0.11,
+                    transparent: true,
+                    opacity: 0.65,
+                    depthWrite: false
+                });
+                const starField = new THREE.Points(starsGeo, starsMat);
+                scene.add(starField);
+
+                // Softly Rising Golden & Rose-Gold Light Orbs ("Aşk Fenerleri")
+                const lanternCount = window.innerWidth < 640 ? 18 : 32;
+                const lanterns = [];
+                const lanternGeo = new THREE.SphereGeometry(0.11, 10, 10);
+                for (let i = 0; i < lanternCount; i++) {
+                    const isRose = i % 2 === 0;
+                    const lanternMat = new THREE.MeshBasicMaterial({
+                        color: isRose ? 0xe8b4bc : 0xf3e5ab,
+                        transparent: true,
+                        opacity: 0.35 + Math.random() * 0.35,
+                        depthWrite: false
+                    });
+                    const orb = new THREE.Mesh(lanternGeo, lanternMat);
+                    orb.position.set(
+                        (Math.random() - 0.5) * 20,
+                        Math.random() * 14 - 4,
+                        (Math.random() - 0.5) * 10 - 2
+                    );
+                    const s = 0.6 + Math.random() * 1.1;
+                    orb.scale.setScalar(s);
+                    scene.add(orb);
+                    lanterns.push({
+                        mesh: orb,
+                        mat: lanternMat,
+                        speed: 0.008 + Math.random() * 0.014,
+                        phase: Math.random() * Math.PI * 2,
+                        baseOpacity: lanternMat.opacity
+                    });
+                }
+
+                // Subtle Mouse Parallax
+                let targetMouseX = 0;
+                let targetMouseY = 0;
+                window.addEventListener('mousemove', (e) => {
+                    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+                });
+
+                // Resize Handler
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                });
+
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const clock = new THREE.Clock();
+
+                function animateThree() {
+                    requestAnimationFrame(animateThree);
+                    const elapsed = clock.getElapsedTime();
+
+                    if (!reducedMotion) {
+                        // Gentle tree rotation & glowing stars
+                        trees.forEach((t) => {
+                            t.group.rotation.y = Math.sin(elapsed * t.speed + t.phase) * 0.25 + elapsed * 0.08;
+                            t.star.rotation.y = elapsed * 0.9;
+                            t.halo.opacity = 0.13 + Math.sin(elapsed * 2.2 + t.phase) * 0.06;
+                        });
+
+                        // Twinkling garland bulbs
+                        twinkleLights.forEach((l) => {
+                            const pulse = 0.5 + 0.5 * Math.sin(elapsed * l.speed + l.phase);
+                            l.mat.opacity = 0.45 + pulse * 0.55;
+                            const s = l.baseScale * (0.85 + pulse * 0.35);
+                            l.mesh.scale.setScalar(s);
+                        });
+
+                        // Softly falling snow with horizontal sway
+                        const posAttr = snowGeo.attributes.position;
+                        for (let i = 0; i < snowCount; i++) {
+                            let x = posAttr.getX(i);
+                            let y = posAttr.getY(i);
+                            y -= snowSpeeds[i];
+                            x += Math.sin(elapsed * 0.6 + snowSway[i]) * 0.004;
+                            if (y < -4.5) {
+                                y = 14 + Math.random() * 2;
+                                x = (Math.random() - 0.5) * 30;
+                            }
+                            posAttr.setXY(i, x, y);
+                        }
+                        posAttr.needsUpdate = true;
+
+                        // Subtle starfield shimmer
+                        starsMat.opacity = 0.5 + Math.sin(elapsed * 0.9) * 0.2;
+
+                        // Rising glowing love lanterns ("aşk fenerleri")
+                        lanterns.forEach((ln) => {
+                            ln.mesh.position.y += ln.speed;
+                            ln.mesh.position.x += Math.sin(elapsed * 0.5 + ln.phase) * 0.004;
+                            ln.mat.opacity = ln.baseOpacity * (0.7 + 0.3 * Math.sin(elapsed * 1.8 + ln.phase));
+                            if (ln.mesh.position.y > 10.5) {
+                                ln.mesh.position.y = -4.2;
+                                ln.mesh.position.x = (Math.random() - 0.5) * 20;
+                            }
+                        });
+                    }
+
+                    // Smooth mouse-parallax camera easing
+                    camera.position.x += (targetMouseX * 1.15 - camera.position.x) * 0.03;
+                    camera.position.y += (2.2 - targetMouseY * 0.55 - camera.position.y) * 0.03;
+                    camera.lookAt(0, 0.5, -2.5);
+
+                    renderer.render(scene, camera);
+                }
+
+                animateThree();
+            } catch (err) {
+                // Graceful fallback if WebGL is unavailable
+                console.warn('Three.js background skipped:', err);
+            }
+        }
+
+        /* ==========================================
+           2. FIREWORKS CANVAS
+           ========================================== */
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwParticles = [];
+
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.color = color;
+                this.size = Math.random() * 3 + 1.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.06; // gravity
+                this.vx *= 0.98;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = Math.max(0, this.alpha);
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = this.color;
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const palette = ['#f3e5ab', '#d4af37', '#e0bfb8', '#ffffff', '#ffd166', '#f78c6b'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < 45; i++) {
+                fwParticles.push(new FireworkParticle(x, y, color));
+            }
+        }
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fwParticles = fwParticles.filter(p => p.alpha > 0);
+            fwParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateFireworks);
+        }
+
+        /* ==========================================
+           3. COUNTDOWN TIMER TO JAN 1, 2027 00:00:00 (+03:00)
+           ========================================== */
+        const targetDate = new Date('2027-01-01T00:00:00+03:00').getTime();
+        let celebrated = false;
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').innerText = '00';
+                document.getElementById('cd-hours').innerText = '00';
+                document.getElementById('cd-minutes').innerText = '00';
+                document.getElementById('cd-seconds').innerText = '00';
+                if (!celebrated) {
+                    celebrated = true;
+                    launchFireworksBurst();
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        /* ==========================================
+           4. ENVELOPE TOGGLE
+           ========================================== */
+        function openEnvelope() {
+            document.getElementById('envelope-wrapper').classList.add('hidden');
+            document.getElementById('envelope-wrapper').setAttribute('aria-expanded', 'true');
+            const letter = document.getElementById('letter-card');
+            letter.classList.remove('hidden');
+            letter.setAttribute('tabindex', '-1');
+            letter.focus();
+            letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeEnvelope() {
+            document.getElementById('letter-card').classList.add('hidden');
+            document.getElementById('envelope-wrapper').classList.remove('hidden');
+            document.getElementById('envelope-wrapper').setAttribute('aria-expanded', 'false');
+            document.getElementById('envelope-wrapper').focus();
+        }
+
+        /* ==========================================
+           5. WISH JAR (LOCALSTORAGE)
+           ========================================== */
+        const WISH_KEY = 'kubra_orhan_2027_wishes';
+        const defaultWishes = [
+            "Birlikte yeni bir şehir keşfetmek ve bolca fotoğraf çekmek 📸",
+            "Evde her ay bir temalı film ve kahve gecesi yapmak 🎬",
+            "Sağlıkla, huzurla ve bol kahkahayla dolu bir yıl geçirmek ✨"
+        ];
+
+        function getWishes() {
+            try {
+                const stored = localStorage.getItem(WISH_KEY);
+                return stored ? JSON.parse(stored) : defaultWishes;
+            } catch (e) {
+                return defaultWishes;
+            }
+        }
+
+        function saveWishes(wishes) {
+            try {
+                localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
+        function renderWishes() {
+            const list = document.getElementById('wish-list');
+            const wishes = getWishes();
+            list.innerHTML = '';
+            if (wishes.length === 0) {
+                list.innerHTML = '<p class="wish-card sm:col-span-2 lg:col-span-3 text-center text-sm text-gray-400 py-6">İlk dileği sen ekle ✨</p>';
+                return;
+            }
+            wishes.forEach((wish, index) => {
+                const card = document.createElement('div');
+                card.className = 'wish-card bg-midnight/60 border border-gold/25 rounded-2xl p-5 flex items-start justify-between gap-3 shadow-inner hover:border-gold/50 transition-all';
+                card.innerHTML = `
+                    <p class="text-sm sm:text-base text-gray-200 font-light leading-relaxed">${escapeHtml(wish)}</p>
+                    <button type="button" onclick="deleteWish(${index})" class="text-gray-500 hover:text-rosegold transition-colors text-lg leading-none px-1" aria-label="Dileği sil" title="Sil">&times;</button>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function addWish(e) {
+            e.preventDefault();
+            const input = document.getElementById('wish-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const wishes = getWishes();
+            wishes.unshift(text);
+            saveWishes(wishes);
+            input.value = '';
+            updateWishCount();
+            renderWishes();
+            launchFireworksBurst();
+            showToast('Dileğin kavanoza eklendi ✨');
+        }
+
+        function deleteWish(index) {
+            const wishes = getWishes();
+            wishes.splice(index, 1);
+            saveWishes(wishes);
+            renderWishes();
+            showToast('Dilek silindi');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.innerText = str;
+            return div.innerHTML;
+        }
+
+        /* ==========================================
+           6. COZY NIGHT CHECKLIST
+           ========================================== */
+        const PLAN_KEY = 'kubra_orhan_2027_plan';
+        const defaultPlan = [
+            { text: "Mumları yak & ışıkları kıs", done: false },
+            { text: "Kahve veya sıcak içecekleri hazırla", done: false },
+            { text: "Birlikte izleyeceğimiz filmi seç", done: false },
+            { text: "Atıştırmalıkları masaya diz", done: false },
+            { text: "10'dan geriye say & birlikte dilek tut", done: false }
+        ];
+
+        function getPlan() {
+            try {
+                const stored = localStorage.getItem(PLAN_KEY);
+                return stored ? JSON.parse(stored) : defaultPlan;
+            } catch (e) {
+                return defaultPlan;
+            }
+        }
+
+        function togglePlanItem(index) {
+            const plan = getPlan();
+            plan[index].done = !plan[index].done;
+            try {
+                localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+            } catch (e) {}
+            renderPlan();
+        }
+
+        function renderPlan() {
+            const container = document.getElementById('checklist-container');
+            const plan = getPlan();
+            container.innerHTML = '';
+            const completed = plan.filter(item => item.done).length;
+            document.getElementById('plan-progress').style.width = `${plan.length ? (completed / plan.length) * 100 : 0}%`;
+            document.getElementById('plan-progress-text').innerText = `${completed} / ${plan.length}`;
+            plan.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.onclick = () => togglePlanItem(index);
+                row.setAttribute('role', 'checkbox');
+                row.setAttribute('tabindex', '0');
+                row.setAttribute('aria-checked', item.done ? 'true' : 'false');
+                row.onkeydown = event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        togglePlanItem(index);
+                    }
+                };
+                row.className = `flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-300 ${
+                    item.done
+                        ? 'bg-gold/10 border-gold/40 text-champagne'
+                        : 'bg-midnight/50 border-white/10 text-gray-200 hover:border-gold/30'
+                }`;
+                row.innerHTML = `
+                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
+                        item.done ? 'bg-gold border-gold text-midnight' : 'border-gold/50'
+                    }">
+                        ${item.done ? '✓' : ''}
+                    </div>
+                    <span class="text-sm sm:text-base font-light ${item.done ? 'line-through opacity-80' : ''}">${item.text}</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        /* ==========================================
+           7. FESTIVE JINGLE BELLS MUSIC (WEB AUDIO API)
+           ========================================== */
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimeout = null;
+        let noteIdx = 0;
+
+        // Jingle Bells melody: [frequency in Hz, duration in beats]
+        const jingleBells = [
+            // Jingle bells, jingle bells, jingle all the way
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5],
+            [659.25, 4],
+            // Oh what fun it is to ride
+            [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+            [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+            // In a one-horse open sleigh
+            [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1],
+            [587.33, 2], [783.99, 2],
+            // Jingle bells, jingle bells, jingle all the way
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5],
+            [659.25, 4],
+            // Oh what fun it is to ride in a one-horse open sleigh!
+            [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+            [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+            [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1],
+            [523.25, 4]
+        ];
+
+        const BEAT_MS = 280;
+
+        function playChimeNote(freq, durationSec) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            // Soft celesta / music box tone
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const overtoneGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(durationSec * 1.4, 0.6));
+
+            overtoneGain.gain.setValueAtTime(0, now);
+            overtoneGain.gain.linearRampToValueAtTime(0.02, now + 0.015);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+            osc.connect(gain);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            overtone.start(now);
+            const stopTime = now + Math.max(durationSec * 1.5, 0.65);
+            osc.stop(stopTime);
+            overtone.stop(stopTime);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlaying) return;
+            const [freq, beats] = jingleBells[noteIdx % jingleBells.length];
+            const durationMs = beats * BEAT_MS;
+            playChimeNote(freq, durationMs / 1000);
+            noteIdx++;
+            melodyTimeout = setTimeout(scheduleNextNote, durationMs);
+        }
+
+        function toggleMusic() {
+            const textEl = document.getElementById('music-text');
+            const button = document.getElementById('music-toggle');
+            if (!isPlaying) {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlaying = true;
+                textEl.innerText = 'Müziği Kapat';
+                button.setAttribute('aria-label', 'Müziği Kapat');
+                button.setAttribute('aria-pressed', 'true');
+                scheduleNextNote();
+            } else {
+                isPlaying = false;
+                clearTimeout(melodyTimeout);
+                textEl.innerText = 'Müziği Aç';
+                button.setAttribute('aria-label', 'Müziği Aç');
+                button.setAttribute('aria-pressed', 'false');
+            }
+        }
+
+        /* ==========================================
+           INITIALIZATION
+           ========================================== */
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            initBackground();
+        });
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function updateWishCount() {
+            const input = document.getElementById('wish-input');
+            document.getElementById('wish-count').innerText = `${input.value.length} / 140`;
+        }
+
+        function initSectionNav() {
+            const links = [...document.querySelectorAll('#section-nav a')];
+            const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    links.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+                    });
+                });
+            }, { rootMargin: '-35% 0px -55%', threshold: 0 });
+            sections.forEach(section => observer.observe(section));
+        }
+
+        function launchFireworksBurst() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const bursts = 5;
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * (fwCanvas.width * 0.7) + fwCanvas.width * 0.15;
+                    const y = Math.random() * (fwCanvas.height * 0.45) + fwCanvas.height * 0.12;
+                    createFirework(x, y);
+                }, i * 320);
+            }
+        }
+
+        function enterExperience(withMusic = true) {
+            const curtain = document.getElementById('intro-curtain');
+            if (curtain) {
+                curtain.classList.add('hidden-curtain');
+            }
+            if (withMusic && !isPlaying) {
+                toggleMusic();
+            }
+            launchFireworksBurst();
+            showToast('Hoş geldin Kübra, seni çok seviyorum ♥');
+        }
+
+        window.onload = function () {
+            resizeCanvases();
+            initBackground();
+            animateBackground();
+            initThreeScene();
+            animateFireworks();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            renderWishes();
+            renderPlan();
+            initSectionNav();
+            const wishInput = document.getElementById('wish-input');
+            wishInput.addEventListener('input', updateWishCount);
+        };
+    </script>
+</body>
+</html>
